@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:audioplayers/audioplayers.dart';
 
 void main() => runApp(XylophoneApp());
 
@@ -7,10 +8,28 @@ class XylophoneApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.amber,
+        ),
         body: SafeArea(
-          child: Container(),
+          
+          child: Center(
+            child: TextButton(
+              onPressed: () async {
+                final player = AudioPlayer();
+                await player.play(AssetSource('note1.wav'));
+
+            },
+            child: Text('Click Me'),
+          ),
         ),
       ),
+    ),
     );
   }
 }
+
+
+
+
+
